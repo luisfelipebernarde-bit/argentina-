@@ -1,0 +1,87 @@
+# Plan: Implementar navegação dos botões com scroll suave (tudo em uma página)
+
+## Objetivo
+Fazer os 3 botões do cabeçalho (Jogadores, História, Curiosidades) funcionarem, rolando suavemente para as diferentes seções na mesma página HTML.
+
+## Estrutura Final
+- `index.html` — página única com 3 seções (Jogadores, História, Curiosidades) + cabeçalho com botões
+- `script.js` — adicionar event listeners aos botões para fazer scroll suave para as seções
+- `style.css` — adicionar `scroll-behavior: smooth;` para efeito visual
+
+## Passos de Implementação
+
+### 1. Reorganizar `index.html`
+- Manter o cabeçalho com os 3 botões (sem alterações)
+- Dividir o conteúdo em 3 seções principais:
+  - **Seção 1 (Jogadores):** Novo conteúdo sobre craques e história dos jogadores
+  - **Seção 2 (História):** Conteúdo atual (Introdução, Era Maradona, Era Messi, Conquistas, Legado)
+  - **Seção 3 (Curiosidades):** Novo conteúdo com fatos curiosos sobre a seleção
+- Adicionar IDs únicos a cada seção:
+  - `id="jogadores"` → primeira seção
+  - `id="historia"` → segunda seção
+  - `id="curiosidades"` → terceira seção
+
+### 2. Atualizar os botões em `index.html`
+- Adicionar atributos `data-target` aos botões:
+  - Botão "Jogadores" → `data-target="jogadores"`
+  - Botão "História" → `data-target="historia"`
+  - Botão "Curiosidades" → `data-target="curiosidades"`
+
+### 3. Adicionar funcionalidade em `script.js`
+- Adicionar event listeners aos botões do cabeçalho
+- Cada botão faz scroll suave (smooth scroll) para a seção correspondente
+- Usar `element.scrollIntoView({ behavior: 'smooth' })` para o efeito visual
+
+### 4. Atualizar `style.css`
+- Adicionar `scroll-behavior: smooth;` ao `body` ou `html`
+- Opcional: destacar a seção ativa ou marcar o botão correspondente
+
+## Decisões Pendentes
+
+1. **Conteúdo de "Jogadores" e "Curiosidades":** Você fornecerá o conteúdo específico ou usamos conteúdo padrão/placeholder?
+2. **Indicador visual (opcional):** Destacar qual botão/seção está ativa durante a navegação?
+3. **Ordem das seções:** Manter a ordem (Jogadores → História → Curiosidades) ou reorganizar?
+
+## Verificação Final
+
+- [ ] Clicar em "Jogadores" → rola suavemente para a seção de jogadores
+- [ ] Clicar em "História" → rola suavemente para a seção de história
+- [ ] Clicar em "Curiosidades" → rola suavemente para a seção de curiosidades
+- [ ] Scroll é suave e agradável (não instantâneo)
+- [ ] Conteúdo de todas as 3 seções está visível e bem formatado
+- [ ] Carrossel continua funcionando em todas as seções
+
+## Arquivos a Modificar
+- `index.html` — adicionar IDs e conteúdo de "Jogadores" e "Curiosidades"
+- `script.js` — adicionar event listeners e lógica de scroll
+- `style.css` — adicionar `scroll-behavior: smooth;`
+
+## Status
+- [ ] Plano aprovado
+- [ ] Pronto para implementação
+### Feito  
+
+## O que falta no site
+- Seleção: nome, cores, uniformes, escudo, mascote, ano de criação, participações em Copas, títulos, curiosidades.
+- País: nome, bandeira, capital, continente, idioma, população, moeda, características gerais.
+- Jogadores convocados para 2026: nomes, fotos, números e clubes.
+- Jogadores lendários: nomes, fotos, números, histórico na seleção.
+- Técnico atual: nome, foto, histórico de carreira.
+- Copa 2026: classificação, ranking FIFA, grupo, jogos da seleção.
+- Formulário: criar um formulário funcional (contato, apostas, figurinhas ou outro tema relevante).
+
+## Como fazer
+1. Manter este arquivo `comentarios` como plano. Não alterar outros arquivos direto sem antes anotar a mudança.
+2. Em `index.html`, adicionar novas seções com IDs claros para cada item acima.
+   - Exemplo: `<section id="selecao">` para o bloco sobre seleção.
+   - Use `<h2>` para títulos e `<p>` para texto explicativo.
+3. Em `style.css`, adicionar estilos para essas novas seções e manter o layout consistente.
+   - Exemplo: usar `section { margin-bottom: 30px; }` e `h2 { font-size: 32px; }`.
+4. Em `script.js`, se quiser navegação suave ou menu ativo, use IDs e `scrollIntoView`.
+   - Exemplo: `document.getElementById('selecao').scrollIntoView({ behavior: 'smooth' });`
+5. Validar imagens e caminhos: remover espaços em `src=" fotos/4.jfif"`.
+6. Se o trabalho exigir Bootstrap, pode adicionar o `link` do Bootstrap no `head` de `index.html` e usar classes como `navbar`, `container`, `row`, `col`.
+
+## Observação
+- Este arquivo é apenas um guia. As mudanças reais no site devem seguir o que está escrito aqui.
+- Não criar nem mover arquivos para outra pasta; usar apenas este arquivo de comentários para registrar o plano.
